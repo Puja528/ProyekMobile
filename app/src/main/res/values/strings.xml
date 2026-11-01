@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Aeris</string>
+    <string name="Title">Private Coaching</string>
+    <string name="Deskripsi">Add one-on-one, confidential sessions for only $35 per session</string>
+    <string name="Questions1">Alredy have an account?</string>
+    <string name="Answer1">Log in</string>
+    <string name="Questions2">Need an account?</string>
+    <string name="Answer2">Sign up</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="email">Email</string>
+    <string name="selamat_datang">Selamat Datang</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="or">or</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="continue_with_apple">Continue with Apple</string>
+    <string name="continue_as_guest">Continue As Guest</string>
+    <string name="login">Login</string>
+    <string name="home">Home</string>
+    <string name="explore">Explore</string>
+    <string name="notification">Notification</string>
+    <string name="profile">Profile</string>
+</resources>

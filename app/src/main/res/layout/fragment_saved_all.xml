@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/aeris_bg"
+    android:clipToPadding="false"
+    android:paddingBottom="24dp"
+    tools:context=".Home.saved.SavedAllFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Info Jumlah Pin -->
+        <TextView
+            android:id="@+id/tvPinCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="12 Pin Disimpan"
+            android:textColor="@color/aeris_text_secondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Grid Karya Populer / Pin yang Disimpan -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:rowCount="2">
+
+            <!-- Card 1 -->
+            <LinearLayout
+                style="@style/Aeris.ArtCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="12dp">
+
+                <View
+                    style="@style/Aeris.ArtThumb"
+                    android:background="@drawable/bg_art" />
+
+                <TextView
+                    style="@style/Aeris.ArtTitle"
+                    android:text="Between Two Worlds" />
+
+                <TextView
+                    style="@style/Aeris.ArtArtist"
+                    android:text="Dina Sakazaila" />
+            </LinearLayout>
+
+            <!-- Card 2 -->
+            <LinearLayout
+                style="@style/Aeris.ArtCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="6dp"
+                android:layout_marginBottom="12dp">
+
+                <View
+                    style="@style/Aeris.ArtThumb"
+                    android:background="@drawable/bg_art" />
+
+                <TextView
+                    style="@style/Aeris.ArtTitle"
+                    android:text="Neon Portal" />
+
+                <TextView
+                    style="@style/Aeris.ArtArtist"
+                    android:text="Rafi Pratama" />
+            </LinearLayout>
+
+            <!-- Card 3 -->
+            <LinearLayout
+                style="@style/Aeris.ArtCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="6dp">
+
+                <View
+                    style="@style/Aeris.ArtThumb"
+                    android:background="@drawable/bg_art" />
+
+                <TextView
+                    style="@style/Aeris.ArtTitle"
+                    android:text="Pixel Dreams" />
+
+                <TextView
+                    style="@style/Aeris.ArtArtist"
+                    android:text="Nadia Putri" />
+            </LinearLayout>
+
+            <!-- Card 4 -->
+            <LinearLayout
+                style="@style/Aeris.ArtCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="6dp">
+
+                <View
+                    style="@style/Aeris.ArtThumb"
+                    android:background="@drawable/bg_art" />
+
+                <TextView
+                    style="@style/Aeris.ArtTitle"
+                    android:text="Midnight Bloom" />
+
+                <TextView
+                    style="@style/Aeris.ArtArtist"
+                    android:text="Bayu Saputra" />
+            </LinearLayout>
+
+        </GridLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
