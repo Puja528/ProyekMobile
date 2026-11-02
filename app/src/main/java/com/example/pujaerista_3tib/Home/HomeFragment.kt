@@ -8,12 +8,14 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.example.pujaerista_3tib.Home.detail.DetailActivity
 import com.example.pujaerista_3tib.Home.saved.SavedActivity
 import com.example.pujaerista_3tib.Home.explore.ExploreActivity
 import com.example.pujaerista_3tib.LoginActivity
 import com.example.pujaerista_3tib.databinding.FragmentHomeBinding
+import com.google.android.material.chip.Chip
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
@@ -57,6 +59,18 @@ class HomeFragment : Fragment() {
                 }
                 .setNegativeButton("Batal") { dialog, _ -> dialog.dismiss() }
                 .show()
+        }
+
+        binding.chipGroupCategory.setOnCheckedStateChangeListener { group, checkedIds ->
+            if (checkedIds.isNotEmpty()) {
+                val selectedChipId = checkedIds.first()
+                val selectedChip = group.findViewById<Chip>(selectedChipId)
+                val categoryName = selectedChip.text.toString()
+
+                Toast.makeText(requireContext(), "Kategori: $categoryName", Toast.LENGTH_SHORT).show()
+
+                // Filter daftar karya kamu berdasarkan `categoryName` di sini
+            }
         }
     }
 }

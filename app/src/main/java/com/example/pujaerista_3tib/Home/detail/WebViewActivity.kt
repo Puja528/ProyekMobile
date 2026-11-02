@@ -52,7 +52,7 @@ class WebViewActivity : AppCompatActivity() {
                 }
             }
 
-            loadUrl("https://pcr.ac.id")
+            loadUrl("https://id.pinterest.com/ideas/gambar-art/941210841514/")
         }
 
         // Menangani tombol back fisik agar mundur di WebView terlebih dahulu

@@ -8,7 +8,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.pujaerista_3tib.Onboarding.OnboardingActivity
-import com.example.pujaerista_3tib.Onboarding.OnboardingAdapter
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -25,18 +24,23 @@ class SplashScreen : AppCompatActivity() {
 
         val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
         val isLogin = sharedPref.getBoolean("isLogin", false)
-
-        if (isLogin) {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
-            return
-        }
+        val isCompletedOnboarding = sharedPref.getBoolean("isCompletedOnboarding", false)
 
         lifecycleScope.launch {
-            delay(2000)
-            // Arahkan ke OnboardingActivity untuk menampilkan slide fragment 1, 2, dan 3
-            val intent = Intent(this@SplashScreen, OnboardingActivity::class.java)
-            startActivity(intent)
+            delay(2000) // Delay splash screen
+
+            when {
+                // 1. Jika sudah login -> Langsung ke MainActivity
+                isLogin -> {
+                    startActivity(Intent(this@SplashScreen, MainActivity::class.java))
+                }
+                !isCompletedOnboarding -> {
+                    startActivity(Intent(this@SplashScreen, OnboardingActivity::class.java))
+                }
+                else -> {
+                    startActivity(Intent(this@SplashScreen, MainActivity::class.java))
+                }
+            }
             finish()
         }
     }

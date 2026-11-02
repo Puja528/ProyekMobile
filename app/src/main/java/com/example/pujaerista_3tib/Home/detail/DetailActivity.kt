@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.pujaerista_3tib.R
 import com.example.pujaerista_3tib.databinding.ActivityDetailBinding
+import com.google.android.material.snackbar.Snackbar
 
 class DetailActivity : AppCompatActivity() {
 
@@ -26,7 +27,7 @@ class DetailActivity : AppCompatActivity() {
         // Toolbar setup
         setSupportActionBar(binding.toolbar)
         supportActionBar?.apply {
-            title = "" // Kosongkan title toolbar agar judul di CollapsingToolbar tidak tumpang tindih
+            title = "" // Kosongkan title toolbar agar tidak tumpang tindih
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)
@@ -39,7 +40,12 @@ class DetailActivity : AppCompatActivity() {
 
         // Action Tombol Simpan
         binding.btnSave.setOnClickListener {
-            Toast.makeText(this, "Karya berhasil disimpan!", Toast.LENGTH_SHORT).show()
+            Snackbar.make(binding.main, "Karya berhasil disimpan!", Snackbar.LENGTH_LONG)
+                .setAction("Batal") {
+                    Toast.makeText(this, "Penyimpanan dibatalkan", Toast.LENGTH_SHORT).show()
+                }
+                .setAnchorView(binding.btnSave) // Mengacu langsung pada objek View dari binding
+                .show()
         }
     }
 

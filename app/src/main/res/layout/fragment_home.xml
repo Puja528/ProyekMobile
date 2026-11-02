@@ -113,35 +113,58 @@
             android:overScrollMode="never"
             android:scrollbars="none">
 
-            <LinearLayout
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupCategory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                app:singleLine="true"
+                app:singleSelection="true"
+                app:selectionRequired="true">
 
-                <TextView
-                    style="@style/Aeris.Chip.Active"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipAll"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
                     android:text="Semua" />
 
-                <TextView
-                    style="@style/Aeris.Chip"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipIllustration"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Ilustrasi" />
 
-                <TextView
-                    style="@style/Aeris.Chip"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPhotography"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Fotografi" />
 
-                <TextView
-                    style="@style/Aeris.Chip"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPixelArt"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Pixel Art" />
 
-                <TextView
-                    style="@style/Aeris.Chip"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip3D"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="3D" />
 
-                <TextView
-                    style="@style/Aeris.Chip"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipCharacter"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:text="Karakter" />
-            </LinearLayout>
+
+            </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 
         <TextView
