@@ -4,4 +4,21 @@
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
     </style>
+<!--    &lt;!&ndash; Tema utama &ndash;&gt;-->
+<!--    <style name="Theme.RuangKarya" parent="Theme.Material3.Light.NoActionBar">-->
+<!--        <item name="colorPrimary">@color/ruangkarya_primary</item>-->
+<!--        <item name="colorOnPrimary">@android:color/white</item>-->
+<!--        <item name="android:windowBackground">@color/ruangkarya_background</item>-->
+<!--        <item name="android:statusBarColor">@color/ruangkarya_background</item>-->
+<!--        <item name="android:textColorPrimary">@color/ruangkarya_text</item>-->
+<!--        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>-->
+<!--    </style>-->
+
+<!--    &lt;!&ndash; Tema splash &ndash;&gt;-->
+<!--    <style name="Theme.RuangKarya.Splash" parent="Theme.SplashScreen">-->
+<!--        <item name="windowSplashScreenBackground">@color/ruangkarya_text</item>-->
+<!--        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_mic</item>-->
+<!--        <item name="windowSplashScreenIconBackgroundColor">#4D4D4D</item>-->
+<!--        <item name="postSplashScreenTheme">@style/Theme.RuangKarya</item>-->
+<!--    </style>-->
 </resources>

@@ -29,7 +29,7 @@ class NotificationAdapter(
             i.putExtra("SENDER", data.senderName)
             i.putExtra("PESAN", data.messageText)
             context.startActivity(i)
-        //            Snackbar.make(
+//            Snackbar.make(
 //                parent,
 //                "Pesan dari ${data.senderName}: ${data.messageText}",
 //                Snackbar.LENGTH_SHORT

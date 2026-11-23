@@ -8,6 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.pujaerista_3tib.Explore.ExploreFragment
 import com.example.pujaerista_3tib.Home.HomeFragment
+import com.example.pujaerista_3tib.Note.NotesFragment
 import com.example.pujaerista_3tib.Onboarding.NotificationFragment
 import com.example.pujaerista_3tib.Profile.ProfileFragment
 import com.example.pujaerista_3tib.databinding.ActivityMainBinding
@@ -33,6 +34,10 @@ class MainActivity : AppCompatActivity() {
                 }
                 R.id.explore -> {
                     replaceFragment(ExploreFragment())
+                    true
+                }
+                R.id.note -> {
+                    replaceFragment(NotesFragment())
                     true
                 }
                 R.id.notification -> {

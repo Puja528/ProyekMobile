@@ -31,4 +31,8 @@
     <color name="aeris_coral">#FC7082</color>
     <color name="aeris_text">#E6E7FD</color>
     <color name="aeris_text_secondary">#9195BC</color>
+    <color name="ruangkarya_primary">#624298</color>
+    <color name="ruangkarya_background">#F6F2FA</color>
+    <color name="ruangkarya_accent">#E7DCF3</color>
+    <color name="ruangkarya_text">#2B1B40</color>
 </resources>
