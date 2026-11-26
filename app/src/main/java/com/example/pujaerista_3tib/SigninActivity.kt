@@ -23,10 +23,6 @@ class SigninActivity : AppCompatActivity() {
             insets
         }
 
-//        val tombolLogin: Button = findViewById(R.id.btnLogin)
-//        val email: EditText = findViewById(R.id.edtEmail)
-//        val password: EditText = findViewById(R.id.edtPassword)
-
         binding.btnGoogle.setOnClickListener {
                 Toast.makeText(this, "Tombol Login diklik!", Toast.LENGTH_SHORT).show()
         }

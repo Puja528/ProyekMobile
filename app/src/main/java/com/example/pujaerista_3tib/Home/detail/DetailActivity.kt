@@ -2,8 +2,6 @@ package com.example.pujaerista_3tib.Home.detail
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -16,6 +14,7 @@ import com.google.android.material.snackbar.Snackbar
 class DetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDetailBinding
+    private var isLiked = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,53 +23,67 @@ class DetailActivity : AppCompatActivity() {
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Toolbar setup
-        setSupportActionBar(binding.toolbar)
-        supportActionBar?.apply {
-            title = "" // Kosongkan title toolbar agar tidak tumpang tindih
-            setDisplayHomeAsUpEnabled(true)
-            setDisplayShowHomeEnabled(true)
-            setHomeAsUpIndicator(R.drawable.ic_arrow_back)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
 
-        // Action Intent WebView
-        binding.btnWebView.setOnClickListener {
-            startActivity(Intent(this, WebViewActivity::class.java))
+        bindArtData()
+        setupTopActions()
+        setupBottomAction()
+    }
+
+    private fun bindArtData() {
+        val title = intent.getStringExtra("art_title")?.takeIf { it.isNotBlank() }
+            ?: "Between Two Worlds"
+        val artist = intent.getStringExtra("art_artist")?.takeIf { it.isNotBlank() }
+            ?: "Dina Salsabila"
+        val category = intent.getStringExtra("art_category")?.takeIf { it.isNotBlank() }
+            ?: "Digital Art"
+
+        binding.tvDetailTitle.text = title
+        binding.tvArtistName.text = artist
+        binding.tvArtistInitial.text = artist.first().uppercaseChar().toString()
+        binding.tvArtCategoryYear.text = "$category  |  2024"
+    }
+
+    private fun setupTopActions() {
+        binding.btnBack.setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
         }
 
-        // Action Tombol Simpan
-        binding.btnSave.setOnClickListener {
-            Snackbar.make(binding.main, "Karya berhasil disimpan!", Snackbar.LENGTH_LONG)
-                .setAction("Batal") {
-                    Toast.makeText(this, "Penyimpanan dibatalkan", Toast.LENGTH_SHORT).show()
-                }
-                .setAnchorView(binding.btnSave) // Mengacu langsung pada objek View dari binding
+        binding.btnLike.setOnClickListener {
+            isLiked = !isLiked
+            binding.btnLike.setImageResource(
+                if (isLiked) R.drawable.ic_heart_filled else R.drawable.ic_heart_filled
+            )
+            Snackbar.make(
+                binding.main,
+                if (isLiked) "Ditambahkan ke koleksi favorit" else "Dihapus dari favorit",
+                Snackbar.LENGTH_SHORT
+            )
+                .setAnchorView(binding.btnViewArtist)
                 .show()
         }
-    }
 
-    // Menangani aksi menu dan tombol kembali
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            android.R.id.home -> {
-                onBackPressedDispatcher.onBackPressed()
-                true
+        binding.btnShare.setOnClickListener {
+            val title = binding.tvDetailTitle.text.toString()
+            val artist = binding.tvArtistName.text.toString()
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, title)
+                putExtra(Intent.EXTRA_TEXT, "Lihat karya \"$title\" oleh $artist di AERIS.")
             }
-            R.id.action_search -> {
-                Toast.makeText(this, "Search Clicked", Toast.LENGTH_SHORT).show()
-                true
-            }
-            R.id.action_settings -> {
-                Toast.makeText(this, "Settings Clicked", Toast.LENGTH_SHORT).show()
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
+            startActivity(Intent.createChooser(shareIntent, "Bagikan karya"))
         }
     }
 
-    // Menambahkan menu ke toolbar
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.main_menu, menu)
-        return true
+    private fun setupBottomAction() {
+        binding.btnViewArtist.setOnClickListener {
+            val artistName = binding.tvArtistName.text.toString()
+            Toast.makeText(this, "Profil seniman: $artistName", Toast.LENGTH_SHORT).show()
+            // Jika ingin membuka halaman web/detail tambahan, arahkan ke Intent yang sesuai di sini
+        }
     }
 }

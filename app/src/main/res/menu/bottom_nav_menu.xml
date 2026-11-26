@@ -12,14 +12,9 @@
         android:title="@string/explore" />
 
     <item
-        android:id="@+id/note"
-        android:icon="@drawable/ic_notes"
-        android:title="Notes" />
-
-    <item
-        android:id="@+id/notification"
-        android:icon="@drawable/ic_notification"
-        android:title="@string/notification" />
+        android:id="@+id/saved"
+        android:icon="@drawable/ic_heart_filled"
+        android:title="Saved" />
 
     <item
         android:id="@+id/profile"

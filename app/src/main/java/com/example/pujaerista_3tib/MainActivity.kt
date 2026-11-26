@@ -1,62 +1,70 @@
 package com.example.pujaerista_3tib
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
-import com.example.pujaerista_3tib.Explore.ExploreFragment
 import com.example.pujaerista_3tib.Home.HomeFragment
-import com.example.pujaerista_3tib.Note.NotesFragment
-import com.example.pujaerista_3tib.Onboarding.NotificationFragment
+import com.example.pujaerista_3tib.Home.explore.ExploreActivity
+import com.example.pujaerista_3tib.Home.saved.SavedActivity
 import com.example.pujaerista_3tib.Profile.ProfileFragment
 import com.example.pujaerista_3tib.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        replaceFragment(HomeFragment())//Langsung memanggil home saat pertama kali dibuka
-        binding.bottomNavView.setOnItemSelectedListener {
-            when (it.itemId) {
+
+        if (savedInstanceState == null) {
+            loadFragment(HomeFragment())
+            binding.bottomNavView.selectedItemId = R.id.home
+        }
+
+        setupBottomNav()
+    }
+
+    private fun setupBottomNav() {
+        binding.bottomNavView.setOnItemSelectedListener { item ->
+            when (item.itemId) {
                 R.id.home -> {
-                    replaceFragment(HomeFragment())
+                    loadFragment(HomeFragment())
                     true
                 }
                 R.id.explore -> {
-                    replaceFragment(ExploreFragment())
+                    startActivity(Intent(this, ExploreActivity::class.java))
                     true
                 }
-                R.id.note -> {
-                    replaceFragment(NotesFragment())
-                    true
-                }
-                R.id.notification -> {
-                    replaceFragment(NotificationFragment())
+                R.id.saved -> {
+                    startActivity(Intent(this, SavedActivity::class.java))
                     true
                 }
                 R.id.profile -> {
-                    replaceFragment(ProfileFragment())
+                    loadFragment(ProfileFragment())
                     true
                 }
-                else -> false // false jika item tidak dikenal
+                else -> false
             }
         }
     }
 
-    private fun replaceFragment(fragment: Fragment) {
+    private fun loadFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(binding.fragmentContainer.id, fragment)
-            //  .addToBackStack(null) sengaja dinonaktifkan: saat back langsung keluar aplikasi
             .commit()
     }
 }

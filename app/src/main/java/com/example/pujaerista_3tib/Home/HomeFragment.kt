@@ -3,19 +3,20 @@ package com.example.pujaerista_3tib.Home
 import android.content.Context.MODE_PRIVATE
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
 import com.example.pujaerista_3tib.Home.detail.DetailActivity
-import com.example.pujaerista_3tib.Home.saved.SavedActivity
 import com.example.pujaerista_3tib.Home.explore.ExploreActivity
-import com.example.pujaerista_3tib.LoginActivity
+import com.example.pujaerista_3tib.Home.saved.SavedActivity
+import com.example.pujaerista_3tib.R
 import com.example.pujaerista_3tib.databinding.FragmentHomeBinding
-import com.google.android.material.chip.Chip
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
@@ -25,52 +26,106 @@ class HomeFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        // Inflate the layout for this fragment
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
         val sharedPref = requireContext().getSharedPreferences("user_pref", MODE_PRIVATE)
+        val savedName = sharedPref.getString("name", null)
         val user = requireActivity().intent.getStringExtra("email")
         val pass = requireActivity().intent.getStringExtra("password")
         val umur = requireActivity().intent.getIntExtra("umur", 0)
         Log.e("Hasil", "umur $umur")
 
-        binding.btnToLima.setOnClickListener {
-            startActivity(Intent(requireContext(), DetailActivity::class.java))
+        val displayName = savedName?.takeIf { it.isNotBlank() }
+            ?: user?.substringBefore("@")?.takeIf { it.isNotBlank() }
+            ?: "Puja"
+        binding.tvGreeting.text = "Halo, $displayName ✨"
+
+        setupCategorySelection()
+        setupSearch()
+        setupActions()
+    }
+
+    private fun setupCategorySelection() {
+        val categories = listOf(
+            binding.catSemua to "Semua",
+            binding.catDigitalArt to "Digital Art",
+            binding.catIlustrasi to "Ilustrasi",
+            binding.catFotografi to "Fotografi"
+        )
+
+        fun updateActiveCategory(selectedView: View) {
+            categories.forEach { (container, _) ->
+                val isSelected = container.id == selectedView.id
+                val iconBox = container.getChildAt(0)
+                iconBox.setBackgroundResource(
+                    if (isSelected) R.drawable.bg_cat_icon_active
+                    else R.drawable.bg_cat_icon_inactive
+                )
+            }
         }
 
-        binding.btnToSix.setOnClickListener {
+        categories.forEach { (container, categoryName) ->
+            container.setOnClickListener {
+                updateActiveCategory(it)
+                Toast.makeText(requireContext(), "Kategori: $categoryName", Toast.LENGTH_SHORT).show()
+                // Tambahkan logika filter karya berdasarkan `categoryName` di sini
+            }
+        }
+    }
+
+    private fun setupSearch() {
+        binding.etSearch.setOnEditorActionListener { v, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                val query = v.text.toString().trim()
+                Toast.makeText(requireContext(), "Cari: $query", Toast.LENGTH_SHORT).show()
+                true
+            } else {
+                false
+            }
+        }
+
+        binding.etSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                // Filter daftar karya secara langsung berdasarkan s.toString()
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+    }
+
+    private fun setupActions() {
+        binding.btnNotification.setOnClickListener {
+            Toast.makeText(requireContext(), "Belum ada notifikasi baru", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.btnJelajahi.setOnClickListener {
+            startActivity(Intent(requireContext(), ExploreActivity::class.java))
+        }
+
+        binding.tvSeeAll.setOnClickListener {
             startActivity(Intent(requireContext(), SavedActivity::class.java))
         }
 
-        binding.btnLogout.setOnClickListener {
-            AlertDialog.Builder(requireContext())
-                .setTitle("Logout")
-                .setMessage("Apakah Anda yakin ingin keluar?")
-                .setPositiveButton("Ya") { dialog, _ ->
-                    val editor = sharedPref.edit()
-                    editor.clear()
-                    editor.apply()
-                    dialog.dismiss()
-                    startActivity(Intent(requireContext(), LoginActivity::class.java))
-                    requireActivity().finish()
-                }
-                .setNegativeButton("Batal") { dialog, _ -> dialog.dismiss() }
-                .show()
+        binding.cardArt1.setOnClickListener { openDetail("Between Two Worlds", "Dina Salsabila") }
+        binding.cardArt2.setOnClickListener { openDetail("Neon Geometry", "Rafi Pratama") }
+        binding.cardArt3.setOnClickListener { openDetail("The Gate", "Nadia Putri") }
+    }
+
+    private fun openDetail(title: String, artist: String) {
+        val intent = Intent(requireContext(), DetailActivity::class.java).apply {
+            putExtra("art_title", title)
+            putExtra("art_artist", artist)
         }
+        startActivity(intent)
+    }
 
-        binding.chipGroupCategory.setOnCheckedStateChangeListener { group, checkedIds ->
-            if (checkedIds.isNotEmpty()) {
-                val selectedChipId = checkedIds.first()
-                val selectedChip = group.findViewById<Chip>(selectedChipId)
-                val categoryName = selectedChip.text.toString()
-
-                Toast.makeText(requireContext(), "Kategori: $categoryName", Toast.LENGTH_SHORT).show()
-
-                // Filter daftar karya kamu berdasarkan `categoryName` di sini
-            }
-        }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
